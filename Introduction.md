@@ -1,24 +1,44 @@
 First of all, welcome to Nancy! Our main inspiration is the Sinatra framework for Ruby and, hence, Nancy was named after the daughter of Frank Sinatra :) Many people wonder what **Fx** in NancyFx means so here it is (drum roll); it just means *framework*! NancyFx is the name of the umbrella project that contains all the components.
 
+首先, 欢迎来到Nancy! 我们主要的灵盖来源于Ruby的Sinatra框架, 因此Nancy名字来源于Frank Sinatra 的女儿的名字:) 很多人都在奇怪 NancyFx 中的 **Fx** 是什么意思, 它的含义就是(击鼓声): Fx 的含义就是 *framework*! NancyFx 是一个大型项目, 包含了所有的子项目  
+
 These guides will give you a quick tour of some of the features in Nancy without diving into too many details. There will be more to things than meets the eye so we invite you to explore Nancy on your own as well!
+
+这个指导手册将会快速的让你了解到对Nancy的一些功能但是并不会介绍过多的细节, 因为事情可能比看上去还要复杂很多, 所以我们也邀请你一起亲自来探索Nancy!  
 
 Nancy is a lightweight, low-ceremony, framework for building HTTP based services on .NET and [Mono](http://mono-project.com). The goal of the framework is to stay out of the way as much as possible and provide a super-duper-happy-path to all interactions.
 
+Nancy 是一个轻量级的, 不拘小节的框架, 可以用来在.NET 和 Mono上构建基础的HTTP服务. 框架的目标是尽可能的排出所有外界干扰, 给所有的交互提供一个super-duper-happy-path.  
+
 This means that everything in Nancy is setup to have sensible defaults and conventions, instead of making you jump through hoops and go through configuration hell just to get up and running. With Nancy you can go from zero to website in a matter of minutes. Literally.
+
+这意味着Nancy中的所有东西都被合理的设置和建立了默认值和约定, 而不是让你在要搭建一个项目的时候就被重重阻碍和配置地狱搞得焦头烂额. 使用Nancy你可以在几乎几分钟之内就可以实现从零到一的跨越, 建立一个网站.  
 
 Nancy is designed to handle `DELETE`, `GET`, `HEAD`, `OPTIONS`, `POST`, `PUT` and `PATCH` requests and provides a simple, elegant, [Domain Specific Language (DSL)](http://en.wikipedia.org/wiki/Domain-specific_language) for returning a response with just a couple of keystrokes, leaving you with more time to focus on the important bits.. **your** code and **your** application.
 
+Nancy 的设计可以简单, 优雅的处理诸如 `DELETE`, `GET`, `HEAD`, `OPTIONS`, `POST`, `PUT` 和 `PATCH` 请求, 是一种可以让你只需要简单输入几行代码就额可以返回一个服务器响应的DLS[Domain Specific Language (DSL特定领域语言)](http://en.wikipedia.org/wiki/Domain-specific_language), 让你可以花更多的时间专注于重要的地方, 比如 **你的** 代码和 **你的** 应用.  
+
 All of this is built, by the community, as an open-source framework, meaning you get full access to the source code, and is licensed under the [MIT license](http://www.opensource.org/licenses/mit-license.php).
+
+所有的这一切都是Nancy社区构建的, 完全开源的, 这意味着你可以完全的接触源代码, 并且是 [MIT license](http://www.opensource.org/licenses/mit-license.php).
 
 You can get Nancy from [Nuget](http://nuget.org), [our TeamCity server](http://teamcity.codebetter.com/project.html?projectId=project112&tab=projectOverview&guest=true) (for latest builds) or download the source from our [GitHub repositories](http://nancyfx.org).
 
-## Built to run anywhere
+你可以从 [Nuget](http://nuget.org) 上获取Nancy, [我们的 TeamCity server](http://teamcity.codebetter.com/project.html?projectId=project112&tab=projectOverview&guest=true) (最近的生成) 或者是从 [GitHub repositories](http://nancyfx.org) 上下载源代码.
+
+## 一次建立, 处处运行
 
 Nancy is built to run anywhere and we mean it. Right from the start, Nancy was designed to not have any dependencies on existing frameworks. Built with the [.NET framework client profile](http://msdn.microsoft.com/en-us/library/cc656912.aspx), Nancy can be used pretty much wherever you want to, since it’s completely self contained with its own request and response objects.
 
+Nancy 生来就是为了可以在所有地方都能运行的, 这不是开玩笑. 从一开始 Nancy 就被设计成不依赖于任何现存的框架. 使用 [.NET framework client profile](http://msdn.microsoft.com/en-us/library/cc656912.aspx) 构建, Nancy 几乎可以部署在任何你想要部署的地方, 因为它本身就包含了自己所需要的请求和回应对象.  
+
 One of the core concepts in Nancy is hosts. A host acts as an adaptor for a hosting environment and Nancy, thus enabling Nancy to run on existing technologies such as ASP.NET, WCF and [OWIN](http://owin.org), or integrated in any given application.
 
+Nancy 的一个核心概念就是宿主. 宿主作为Nancy和宿主环境之间的适配器, 让Nancy可以在几乎任何现有的环境下运行, 例如 ASP.NET, WCF 和 [OWIN](http://owin.org), 或者是集成到任何已有的应用中.  
+
 Specific host implementations are not shipped with the core Nancy framework. They are shipped separately, as are many other additional functionalities such as forms authentication, from the sources mentioned earlier. Building a Nancy application is like picking your favourite parts from a web framework buffet! Usually the bare minimum you will use when building a Nancy service are the core framework and a host.
+
+具体的宿主实现并没有搭载在Nancy的核心框架上. 他们是被分开的, 像许多其他的附加功能一样, 比如前边提到的表单认证. 建立一个Nancy应用就像在一个网站框架自助餐上选取你最喜爱的食物一样! 通常情况下, 建立一个Nancy服务的最小集包含核心框架和一个宿主.  
 
 ## The super-duper-happy-path
 
