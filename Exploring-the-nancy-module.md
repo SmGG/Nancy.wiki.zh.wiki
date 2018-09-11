@@ -1,3 +1,5 @@
+# 探索Nancy模块的奥秘
+
 Modules are the lynchpin of any given Nancy application. Modules are the one thing you simply cannot avoid because they are where you define the behavior of your application. In fact declaring a single module is the bare minimum requirement for any Nancy application.
 
 模块是当前任何Nancy应用的关键. 建立模块是无法避免因为在模块中你才能定义你应用的行为. 事实上,声明模块是任何Nancy应用的最低要求.  

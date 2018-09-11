@@ -1,3 +1,5 @@
+# Nancy简介
+
 First of all, welcome to Nancy! Our main inspiration is the Sinatra framework for Ruby and, hence, Nancy was named after the daughter of Frank Sinatra :) Many people wonder what **Fx** in NancyFx means so here it is (drum roll); it just means *framework*! NancyFx is the name of the umbrella project that contains all the components.
 
 首先, 欢迎来到Nancy! 我们主要的灵盖来源于Ruby的Sinatra框架, 因此Nancy名字来源于Frank Sinatra 的女儿的名字:) 很多人都在奇怪 NancyFx 中的 **Fx** 是什么意思, 它的含义就是(击鼓声): Fx 的含义就是 *framework*! NancyFx 是一个大型项目, 包含了所有的子项目  
