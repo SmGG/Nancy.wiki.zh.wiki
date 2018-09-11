@@ -64,7 +64,7 @@ While it’s hard to pin down exactly what it is, it’s a very emotive term aft
 
 * “Low friction” - when building software with Nancy the APIs should help you get where you want to go, rather than getting in your way. Naming should be obvious, required configuration should be minimal, but power and extensibility should still be there when you need it.
 
-* "阻力小" - 当你使用Nancy构建软件的时候 API们应该帮助做到你想要的效果, 而不是当你的道. 命名应当是很浅显的, 需要配置的的方应该是最少的, 但是当你需要的时候应当是强有力的和并且有很高的可扩展性.  
+* "阻力小" - 当你使用Nancy构建软件的时候 API们应该帮助做到你想要的效果, 而不是档你的道. 命名应当是很浅显的, 需要配置的的方应该是最少的, 但是当你需要的时候应当是强有力的和并且有很高的可扩展性.  
 
 Above all, creating an application with Nancy should be a pleasure, and hopefully fun! But without sacrificing the power or extensibility that you may need as your application grows.
 
