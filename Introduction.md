@@ -44,18 +44,37 @@ Specific host implementations are not shipped with the core Nancy framework. The
 
 The “super-duper-happy-path” (or **SDHP** if you’re ‘down with the kids’ :wink:) is a phrase we coined to describe the ethos of Nancy; and providing the “super-duper-happy-path” experience is something we strive for in all of our APIs.
 
+"super-duper-happy-path" (或者是 **SDHP** 如果你受够了这种孩子气的说法 :wink:) 是我们创造的一个用来形容Nancy气质的短语; 并且提供一种"super-duper-happy-path" 的体验也是我们编写所有API的目标.
+
 While it’s hard to pin down exactly what it is, it’s a very emotive term after all, but the basic ideas behind it are:
 
+然而很难具体的描绘这是什么意思, 毕竟这是一个十分感性的描述, 但是他的基本含义如下:
+
 * “It just works” - you should be able to pick things up and use them without any mucking about. Added a new module? That’s automatically discovered for you. Brought in a new View Engine? All wired up and ready to go without you having to do anything else. Even if you add a new dependency to your module, by default we’ll locate that and inject it for you - no configuration required.
+
+* "拿过来就能跑" - 你能把东西拿过来就用, 不需要做任何改动. 添加新的模块? 这个模块就会直接被调用. 引入了新的页面引擎? 所有的东西都被连接好了, 直接就能跑, 不需要做任何事. 即使及给你的模块新添加了一个依赖, 默认情况下我们会帮你找到他并且为你注入进你的模块 - 而不需要你做任何配置.
+
 * “Easily customisable” - even though “it just works”, there shouldn’t be any barriers that get in the way of customisation should you want to work the way you want to work with the components that you want to use. Want to use another container? No problem! Want to tweak the way routes are selected? Go ahead! Through our bootstrapper approach all of these things should be a piece of cake.
+
+* "容易自己定制" - 虽然可以实现 "拿过来就能跑" 的这种效果, 但是如果你想要框架按照你自己当方式工作, 使用你自己想用的组件, 也不会有任何困难和障碍. 想要使用其他的容器? 没问题! 想要调整路由的匹配方式? 来吧! 通过我们的bootstrapper(引导程序) 处理这些事, 简直是小菜一碟.
+
 * “Low ceremony” - the amount of “Nancy code” you should need in your application should be minimal. The important part of any Nancy application is your code - our code should get out of your way and let you get on with building awesome applications. As a testament to this it’s actually possible to fit a functional Nancy application into [one](https://twitter.com/Grumpydev/statuses/83442209294270464) [single](https://twitter.com/TheCodeJunkie/status/83284710901559296) [Tweet](https://twitter.com/Grumpydev/statuses/83495940048166912) :smiley:
+
+* "不正式" - 你所构建的应用中的"Nancy Code(Nancy 框架的代码)" 应该是一个最小的集合. 任何Nancy应用中最重要的部分应该是你的代码 - 我们的代码不应该成为你构建你了不起的应用的路上的绊脚石. 我们真的可以做到在[一](https://twitter.com/Grumpydev/statuses/83442209294270464)[篇](https://twitter.com/TheCodeJunkie/status/83284710901559296)[Tweet](https://twitter.com/Grumpydev/statuses/83495940048166912)的篇幅之内, 让你学会并构建出一个能够正常运行的Nancy应用 :smiley:
+
 * “Low friction” - when building software with Nancy the APIs should help you get where you want to go, rather than getting in your way. Naming should be obvious, required configuration should be minimal, but power and extensibility should still be there when you need it.
+
+* "阻力小" - 当你使用Nancy构建软件的时候 API们应该帮助做到你想要的效果, 而不是当你的道. 命名应当是很浅显的, 需要配置的的方应该是最少的, 但是当你需要的时候应当是强有力的和并且有很高的可扩展性.  
 
 Above all, creating an application with Nancy should be a pleasure, and hopefully fun! But without sacrificing the power or extensibility that you may need as your application grows.
 
-## Creating your first Nancy application
+综上所诉, 使用Nancy创建一个应用应当是一件很愉悦的事, 并且希望他是一件很有趣的事! 但是又不会牺牲框架的power(我也不太清楚这个power该咋翻译)和可扩展性, 当你的应用逐渐成长变大的时候, 你也许会需要用到这些方面.
+
+## Creating your first Nancy application 使用Nancy创建你的第一个应用
 
 Enough talk, let’s see some code! We are going to assume that you have [Nuget](http://nuget.org) installed and are using Visual Studio 2010, however, this works equally as well on [Mono](http://mono-project.com) (using version 2.10.2 or later) and [MonoDevelop](http://monodevelop.com). We’re going to build the ubiquitous “hello world” application using Nancy and Nancy’s ASP.NET hosting.
+
+光说不练假把式, 让我们来看看怎么用代码创建你的第一个Nancy应用吧! 首先我们假定你已经安装了 [Nuget](http://nuget.org) 并且在使用 Visual Studio 2010编程, 当然, 如果你使用 [Mono](http://mono-project.com) (至少是 2.10.2 版本 ) 和 [MonoDevelop](http://monodevelop.com) 也行. 我们将要用Nancy在以ASP.Net作为宿主, 做一个牛X哄哄的 "hello world" 应用.  
 
 1. If using Visual Studio 2012 or greater, install the [SideWaffle Template Pack for Visual Studio](http://sidewaffle.com/). Visual Studio 2010 users can install the [Nancy project templates](http://visualstudiogallery.msdn.microsoft.com/f1e29f61-4dff-4b1e-a14b-6bd0d307611a).
 1. Create a new `Nancy empty project with ASP.NET host` if using SideWaffle. Create a new `Nancy Empty Web Application with ASP.NET Hosting` if using the Nancy Project templates.
@@ -63,9 +82,18 @@ Enough talk, let’s see some code! We are going to assume that you have [Nuget]
 1. Compile and run to see the result!
 1. While recommended but not required, Use the NuGet Package Manager to check for any new Updates.
 
-The HelloModule.cs code
+---
 
-```c#
+1. 如果你在用 Visual Studio 2012或者更高版本, 安装 [SideWaffle Template Pack for Visual Studio](http://sidewaffle.com/). 使用 Visual Studio 2010 的宝宝可以安装[Nancy project templates](http://visualstudiogallery.msdn.microsoft.com/f1e29f61-4dff-4b1e-a14b-6bd0d307611a).
+1. 如果是用SideWaffle的话, 那就创建一个 `Nancy empty project with ASP.NET host`. 如果使用的Nancy项目模板的话, 那就创建一个 `Nancy Empty Web Application with ASP.NET Hosting`.
+1. 添加一个 `Nancy module`, 其实就是一个标准的C# 类, 然后通过在构造函数中添加一小段代码, 为Url的根路径定义一个路由处理器:
+1. 编译一下然后把网站跑起来, 看看效果怎么样!
+1. 推荐使用NuGet包管理工具看看Nancy有没有更新, 当然这不是必需的.
+
+The HelloModule.cs code  
+代码我就不翻译了, 看不懂的可以出门右转了
+
+```Csharp
 public class HelloModule : NancyModule
 {
     public HelloModule()
@@ -74,12 +102,16 @@ public class HelloModule : NancyModule
     }
 }
 ```
+
 It is important that you declare your module public, otherwise NancyFx is not able to discover your module.
 
-## More Info
+把你的模块声明为public是很重要的哦, 否则NancyFx是没有办法找到你的模块的哟.  
+
+## More Info 更多信息
 
 * [[Why use NancyFX?|http://blog.jonathanchannon.com/2012/12/19/why-use-nancyfx/]]
+* [[为什么要用Nancy|http://blog.jonathanchannon.com/2012/12/19/why-use-nancyfx/]]
 
-***
+---
 
 <p align="center">[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Part 2. Exploring the Nancy module »|Exploring the Nancy Module]]</p>
