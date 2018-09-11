@@ -109,7 +109,6 @@ It is important that you declare your module public, otherwise NancyFx is not ab
 
 ## More Info 更多信息
 
-* [[Why use NancyFX?|http://blog.jonathanchannon.com/2012/12/19/why-use-nancyfx/]]
 * [[为什么要用Nancy|http://blog.jonathanchannon.com/2012/12/19/why-use-nancyfx/]]
 
 ---
