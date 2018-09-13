@@ -59,28 +59,24 @@ A route also needs a Pattern which declares the application-relative URL that th
 **注意:** 每个匹配模式都有一个 _分值_, 在括号里 - 具体含义参考下面的 "匹配模式得分"  
 
 1. **Literal segments** - (10,000) - `/some/literal/segments` which require an exact match.
-1. **无参数文字分割** - (10,000) - `/some/literal/segments` 要求完全匹配,一模一样.  
-
 2. **Capture segments** - (1,000) - `/{name}` which captures whatever is passed into the given segment of the requested URL and then passes it into the Action of the route.  
-2. **带有可捕获片段的** - (1,000) - `/{name}` 通过请求的URL地址, 能够捕获到对应片段的值, 不管是什么值, 并传递给对应路由的Action中进行处理.  
-
 3. **Capture segments *(optional)*** - (1,000) - `/{name?}` by adding the question mark at the end of the segment name the segment can be made optional.
-3. **带有可捕获片段的 *(可选的)*** - (1,000) - `/{name?}` 通过在片段的末尾添加一个问号可以让这个路由片段作为可选项.
-
 4. **Capture Segments *(optional/default)*** - (1,000) - `/{name?unnamed}/` by adding a value after the question mark we can turn an optional segment into a segment with a default value, should the pattern be the most suited but the segment missing, the value returned will be what comes after the question mark.
-4. **带有可捕获片段 *(可选的/有默认值的)*** - (1,000) - `/{name?unnamed}/` 通过在问号后边添加一个值, 你可以将可选片段转换为有默认值的片段, 当这个路由匹配模式是最符合的, 但是却没有这个片段的时候, 传递给Action的参数将是问号后给定的默认值.  
-
 5. **RegEx Segment** - (1,000) - `/(?<age>[\d]{1,2})` using [Named Capture Grouped](http://www.regular-expressions.info/named.html) Regular Expressions, you can get a little more control out of the segment pattern. If you don't need to capture anything then you can use a non-capturing group like `(?:regex-goes-here)`
-5. **正则表达式片段** - (1,000) - `/(?<age>[\d]{1,2})` 使用 [命名捕获组](http://www.regular-expressions.info/named.html) 正则表达式, 你可以更强有力的控制你的片段. 如果你不想要捕获任何东西, 你可以使用非捕获组像这种 `(?:regex-goes-here)`
-
 6. **Greedy Segment** - (0) - `/{name*}` by adding a star/asterisk to the end of the segment name, the pattern will match any value from the current forward slash onward.  
-6. **贪婪捕获片段** - (0) - `/{name*}` 通过在片段的末尾添加一个星号, 这个模式将会匹配当前/之后的所有内容.  
-
 7. **Greedy RegEx Segment** - (100) - `^(?<name>[a-z]{3,10}(?:/{1})(?<action>[a-z]{5,10}))$` a segment composed of a RegEx and Greedy segment, this captures the entire path after the forward slash, The segment must start with `^(` and end with `)$` so we know the start/finish of the greedy regular expression segment.
-7. **贪婪正则捕获片段** - (100) - `^(?<name>[a-z]{3,10}(?:/{1})(?<action>[a-z]{5,10}))$` 一个由正则和贪婪片段组成的片段, 这个可以捕获到当前/之后的所有路径, 这个片段必须 `^(` 开头, 并以 `)$` 结尾, 这样我们才能知道贪婪正则表达式片段的开头和结尾.
+8. **Multiple Captures Segment** - (100) - `/{file}.{extension}` or `/{file}.ext` a segment containing a mix of captures and literals.
 
-7. **Multiple Captures Segment** - (100) - `/{file}.{extension}` or `/{file}.ext` a segment containing a mix of captures and literals.
-7. **多个捕获片段** - (100) - `/{file}.{extension}` 或者 `/{file}.ext` 这种就是一个片段中混合着多个捕获片段和文本.
+---
+
+1. **无参数文字分割** - (10,000) - `/some/literal/segments` 要求完全匹配,一模一样.  
+2. **带有可捕获片段的** - (1,000) - `/{name}` 通过请求的URL地址, 能够捕获到对应片段的值, 不管是什么值, 并传递给对应路由的Action中进行处理.  
+3. **带有可捕获片段的 *(可选的)*** - (1,000) - `/{name?}` 通过在片段的末尾添加一个问号可以让这个路由片段作为可选项.
+4. **带有可捕获片段 *(可选的/有默认值的)*** - (1,000) - `/{name?unnamed}/` 通过在问号后边添加一个值, 你可以将可选片段转换为有默认值的片段, 当这个路由匹配模式是最符合的, 但是却没有这个片段的时候, 传递给Action的参数将是问号后给定的默认值.  
+5. **正则表达式片段** - (1,000) - `/(?<age>[\d]{1,2})` 使用 [命名捕获组](http://www.regular-expressions.info/named.html) 正则表达式, 你可以更强有力的控制你的片段. 如果你不想要捕获任何东西, 你可以使用非捕获组像这种 `(?:regex-goes-here)`
+6. **贪婪捕获片段** - (0) - `/{name*}` 通过在片段的末尾添加一个星号, 这个模式将会匹配当前/之后的所有内容.  
+7. **贪婪正则捕获片段** - (100) - `^(?<name>[a-z]{3,10}(?:/{1})(?<action>[a-z]{5,10}))$` 一个由正则和贪婪片段组成的片段, 这个可以捕获到当前/之后的所有路径, 这个片段必须 `^(` 开头, 并以 `)$` 结尾, 这样我们才能知道贪婪正则表达式片段的开头和结尾.
+8. **多个捕获片段** - (100) - `/{file}.{extension}` 或者 `/{file}.ext` 这种就是一个片段中混合着多个捕获片段和文本.
 
 Pattern segments can be combined, in any order, to create a complex Pattern for a route. It’s worth noting that capture segments are greedy, meaning they will match anything in the requested URL until another segment matches or until the end of the URL is reached.
 
@@ -139,15 +135,15 @@ The `Response` object declares several implicit cast operators which enables an 
 Nancy 声明了几个隐式转换, 可以将这些转换为 `Response` 对象, 这样action就可以不用组装 `Response` 对象, 可以直接返回这些值, 具体如下  
 
 1. `int` which will be interpreted as a HTTP status code of the response
-1. `int` 整数类型 会被转换为HTTP状态码返回  
-
 2. `HttpStatusCode` enumerable value
-2. `HttpStatusCode` 枚举类型
-
 3. `string` which will be interpreted as the body of the response
-3. `string` 字符串类型会被放置在响应的主体中  
-
 4. `Action<Stream>` which is a function that writes to the response stream
+
+---
+
+1. `int` 整数类型 会被转换为HTTP状态码返回  
+2. `HttpStatusCode` 枚举类型
+3. `string` 字符串类型会被放置在响应的主体中  
 4. `Action<Stream>` 是一个向相应中写入文件流的函数
 
 ## Condition 条件
@@ -204,18 +200,44 @@ The following constraints are available out of the box:
  - `length(minimum, maximum)` - Allows only values with length within the specified range. (Between `minimum` and `maximum`)
  - `version` (**Added in 1.2**) - Allows only [`Version`](https://msdn.microsoft.com/en-us/library/system.version%28v=vs.110%29.aspx) values, e.g. `1.2.0`.
 
+--
+
+ - `int` - 只允许 `Int32` (`int`).
+ - `long` - 只允许 `Int64` (`long`).
+ - `decimal` - 只允许 decimal.
+ - `guid` - 只允许 GUID.
+ - `bool` - 只允许布尔值.
+ - `alpha` - 只允许纯字母的值.
+ - `datetime` - 只允许日期值, 可以带着时间.
+ - `datetime(format)` (**0.22 版本添加的新特性**) - 只允许特定格式的日期时间值. 日期是时间格式可以参考 [Custom Date and Time Format Strings(自定义日期时间格式字符串)](http://msdn.microsoft.com/en-us/library/8kb3ddd4.aspx)
+ - `min(minimum)` - 只允许比指定最小值 `minimum` 大的整数.
+ - `max(maximum)` - 只允许比指定最大值 `maximum` 小的整数.
+ - `range(minimum, maximum)` - 只允许在指定区间内的整数 (在最小值 `minimum` 和 最大值 `maximum` 之间)
+ - `minlength(length)` - 只允许最小长度比 `length` 长的值.
+ - `maxlength(length)` - 只允许最大长度比 `length` 短的值.
+ - `length(minimum, maximum)` - 只允许长度介于指定区间之内的值. (在最小值 `minimum` 和 `maximum` 之间)
+ - `version` (**1.2版本添加的新特性**) - 只允许版本号 [`Version`](https://msdn.microsoft.com/en-us/library/system.version%28v=vs.110%29.aspx) , e.g. `1.2.0`.
+
 ### Custom Constraints 自定义约束
 
 You can also implement your own, custom constraints. It's as easy as implementing `IRouteSegmentConstraint` and it will automatically be picked up by Nancy, SDHP-style. You can also derive your constraint from one of these convenience classes:
 
+你也可以实现你自己的, 自定义约束. 很简单, 只需要实现接口 `IRouteSegmentConstraint` 即可, 然后就会被Nancy自动识别, SDHP-风格. 你可以从以下工具类之一中派生你的约束
+
  - `RouteSegmentConstraintBase<T>` - Base class for a named constraint.
  - `ParameterizedRouteSegmentConstraintBase<T>` - Base class for a named constraint that accepts arguments.
+ 
+ ---
 
-#### Example
+ - `RouteSegmentConstraintBase<T>` - 命名约束基类.
+ - `ParameterizedRouteSegmentConstraintBase<T>` - 可以接收参数的命名约束基类.
+
+#### Example 例子
 
 Here's an example implementation of an e-mail constraint (_although very simplified_):
+这是一个实现e-mail约束的例子 (_虽然十分简单_):
 
-```csharp
+```Csharp
 public class EmailRouteSegmentConstraint : RouteSegmentConstraintBase<string>
 {
     public override string Name
@@ -239,34 +261,52 @@ public class EmailRouteSegmentConstraint : RouteSegmentConstraintBase<string>
 
 And usage:
 
-```csharp
+```Csharp
 Get["/profile/{value:email}"] = parameters => "Value " + parameters.value + " is an e-mail address.";
 ```
 
 This route will only get hit as long as the `value` segment contains a `@`. The value that's passed to the route is the value returned through the `matchedValue` out parameter.
 
-#### Resources
+这个路由片段只会在 `value` 片段的值包含 `@` 时才会被匹配. 通过参数 `matchedValue` URL中的值被传递给route参数, 经过处理后最终返回出来.
+
+#### Resources 资源
 
 Head over to the [Constraints Sample Project](https://github.com/NancyFx/Nancy/tree/master/samples/Nancy.Demo.ConstraintRouting) to look at some samples or take a look at the [existing constraint implementations](https://github.com/NancyFx/Nancy/tree/master/src/Nancy/Routing/Constraints).
+前往 [约束示例项目](https://github.com/NancyFx/Nancy/tree/master/samples/Nancy.Demo.ConstraintRouting) 看看例子, 或者看看[Nancy源码中现有的约束实现](https://github.com/NancyFx/Nancy/tree/master/src/Nancy/Routing/Constraints).
 
-## The secret for selecting the right route to invoke
+## The secret for selecting the right route to invoke 正确匹配路由的秘密
 
 There are a couple of gotchas you should be aware of when it comes to the default behavior, in Nancy, for selecting which route to invoke for a request. It sounds easy enough, you pick the one that matches the `Method`, `Pattern` and `Condition` of the request, right? In the simplest case that is true and how it is selected, but what if things are a bit more complicated?
 
-You could, for example, have two routes with patterns that would capture the same request under certain circumstances. These two routes could either be defined in the same module or split across several modules. 
+在Nancy中, 使用默认方式来进行路由匹配的时候, 有这么几个陷阱你应当注意一下. 当你根据 `Method`, `Pattern` 和 `Condition` 来选择所匹配的路由的时候, 看起来好像很简单, 对吧? 在简单的情况下好像是对的, 但是要是事情比较复杂怎么办呢?  
+
+You could, for example, have two routes with patterns that would capture the same request under certain circumstances. These two routes could either be defined in the same module or split across several modules.  
+
+例如, 你会碰到这种情况, 在特定情况下, 同一个请求会有两个路由与之匹配. 这两个路由要么是被定义在同一个模块中, 要么是在不同的模块中.
 
 Turns out it’s not complicated after all, you just need to remember a couple of things
+
+其实, 并没有那么复杂(胡咋), 你只需要记住以下几点
 
 1. The order in which modules are loaded are non-deterministic in between application start-ups
 2. Routes in a given module are discovered in the order in which they are defined
 3. If there are several possible matches, the most specific match, i.e the route pattern that has the highest number of matching literal segments and fewest capture segments
 4. If two, or more, routes are equal matches to a request, the first one is selected and which one this is depends on the module load order and the route order inside of the modules
 
-## Going crazy with routes
+---
 
-Below are some samples of what routes in Nancy can look like. They cover some of the possible usages, but not all of them. 
+1. 当应用启动时, 模块的加载数序是不确定的
+2. 路由在给定模块中的加载顺序是由他们的定义顺序决定的
+3. 如果有多种可能的匹配结果, 最具体的详细的会被匹配到. 例如, 拥有最多数量的纯文本片段的和少数量的捕获片段的路由
+4. 如果两个或者多个路由相对于同一个请求来说匹配度是相同的话, 第一个会被匹配到, 但是至于哪个算是第一个, 就要看模块的加载顺序和路由在模块中的定义顺序了
 
-```c#
+## Going crazy with routes 我为路由狂
+
+Below are some samples of what routes in Nancy can look like. They cover some of the possible usages, but not all of them.  
+
+下面是一些路由的例子, 他们在Nancy中大概长这样. 覆盖到了一些可能的用法, 但绝不是全部用法.
+
+```Csharp
 // would capture routes like /hello/nancy sent as a GET request
 Get["/hello/{name}"] = parameters => {
     return "Hello " + parameters.name;
@@ -288,22 +328,25 @@ Post["/users/{id}/add/{category}"] = parameters => {
 };
 ```
 
-## Separating interface from implementation
+## Separating interface from implementation 接口与实现的分离
 
 In practice it is often good design to separate a service interface from the implementation.
 
-```c#
+在实际情况中将接口和实现分离是一个比较好的设计
+
+```Csharp
 Get["/favoriteNumber/{value:int}"] = FavoriteNumber;
 ```
 
 We can separate the implementation by writing a method `FavoriteNumber`:
+我们可以通过写 `FavoriteNumber` 方法来实现接口
 
-```c#
+```Csharp
 private dynamic FavoriteNumber (dynamic parameters) {
     return "So your favorite number is " + parameters.value + "?";
 }
 ```
 
-***
+---
 
 <p align="center">[[« Part 2. Exploring the Nancy module|Exploring the Nancy module]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Part 3. Custom routing »|Custom Routing]]</p>
