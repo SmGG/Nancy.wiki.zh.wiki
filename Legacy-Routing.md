@@ -1,3 +1,7 @@
+# 遗留的路由
+
+大部分内容和Defing-Routing中的差不多, 这里就不翻译了.
+
 Routes are defined in the constructor of a module. In order to define a route in Nancy, you need to specify a `Method` + `Pattern` + `Action` + (optional) `Condition`.
 
 ## Method
