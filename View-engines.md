@@ -54,7 +54,7 @@ The view name offers you quite a bit of flexibility in terms of what information
 2. 没有文件名后缀的视图文件名字(例如:"products"). 如果有两个, 或者多个, 有相同文件名, 但是不同后缀的视图文件, 你会收到一个 `AmbiguousViewsException` 并且会附带具体冲突的视图文件的位置.  
 3. 一个路径, 相对于应用的根路径, Nancy会去对应的路径下寻找视图(例如: `products/products.html`).
 
-To learn more on where Nancy looks for views, and how to customize the logic, check out [[View location conventions]]
+To learn more on where Nancy looks for views, and how to customize the logic, check out [[View location conventions]]  
 如果想要了解更多关于Nancy视图相关的内容, 或者是自定义寻找视图的逻辑, 可以参照 [[View location conventions]]
 
 ## Resolving the name of the view from the model 从模型中解析视图名称
@@ -75,7 +75,7 @@ Get["/products"] = parameters => {
 ```
 
 As part of the new [[Content Negotiation]] features in 0.12, if Nancy could not find your view, the server will return 406 Not Acceptable instead.  
-作为 0.12 版本中新 [[Content Negotiation]] [[内容协商]] 功能的一部分, 如果Nancy找不到你想要的视图, 服务器会返回一个 406 状态码, 无法接受的参数.
+作为 0.12 版本中新 [[Content Negotiation]] (内容协商) 功能的一部分, 如果Nancy找不到你想要的视图, 服务器会返回一个 406 状态码, 无法接受的参数.
 
 ---
 
