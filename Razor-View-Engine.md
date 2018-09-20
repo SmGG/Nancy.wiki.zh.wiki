@@ -1,14 +1,20 @@
-The Razor engine in Nancy is a custom implementation built around the Razor syntax parser. Please note that the implementation may have differences to the implementation used by ASP.NET MVC.
+# Razor 视图引擎
 
-Remember that Nancy still binds your model to `@Model` not `@model` like in ASP.NET MVC.
+The Razor engine in Nancy is a custom implementation built around the Razor syntax parser. Please note that the implementation may have differences to the implementation used by ASP.NET MVC.  
+Nancy 中的Razor引擎是一个基于Rzaor语法转换的自定义实现. 需要注意的是, Nancy中的Razor与ASP.NET MVC中的实现还是有一些不同的.
 
-## Installing Razor
+Remember that Nancy still binds your model to `@Model` not `@model` like in ASP.NET MVC.  
+记住, Nancy依然会把模型绑定到 `@Model` 而不是像 ASP.NET MVC 那样绑定到 `@model`.  
+
+## Installing Razor 安装Razor
 
 Simply reference `Nancy.ViewEngines.Razor.dll` (preferably by installing the `Nancy.ViewEngines.Razor` nuget) and return views ending in `cshtml` or `vbhtml` it's that simple.
+只需要引用 `Nancy.ViewEngines.Razor.dll` (由 `Nancy.ViewEngines.Razor` nuget包提供) 然后把返回的视图后缀名改为 `cshtml` 或者 `vbhtml`, 就这么简单.
 
-## Configuring Razor ##
+## Configuring Razor 配置Razor
 
 You can specify assemblies and default namespaces that Razor needs to use whilst compiling the views by bootstrapping your own `IRazorConfiguration` implementation, or defining them in your `web.config` or `app.config`, thus removing the need to add the `@using` statements to each view. _This step is totally optional_ if you don't require additional references or namespaces in your view.
+
 
 ## Configuring Razor (using `IRazorConfiguration`) ##
 

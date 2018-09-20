@@ -1,12 +1,12 @@
 # 定位视图
 
-While rendering a view is as simple as invoking the View indexer on the `NancyModule` class, there is quite a lot going on “under the hood” to attempt to locate the correct view template, based on the information provided. This “under the hood” work is actually achieved using a series of “view location conventions”.
+While rendering a view is as simple as invoking the View indexer on the `NancyModule` class, there is quite a lot going on “under the hood” to attempt to locate the correct view template, based on the information provided. This “under the hood” work is actually achieved using a series of “view location conventions”.  
 虽然渲染视图看起来只需要在 `NancyModule` 中执行视图索引器就可以, 很简单, 但是实际上在底层为了能根据提供的信息, 获取正确的视图模板做了很多事. 这个 "地下工作" 实际上是使用一系列的 "视图定位转换" 实现的.
 
 The conventions themselves are quite simple. Each convention uses the available “hints”, such as view name, model type and view location context, and produces a series of potential view template names/locations. Nancy will iterate over the conventions, in the order they have been defined, until a view template is located, or until there are no more conventions to use.  
 转换的本身是很简单的. 每个转换使用有可用的 "暗示", 例如视图名称, 模型类型和视图位置上下文, 生成一系列潜在的视图模板名称/位置. Nancy 将按照他们的定义顺序遍历所有的转换方式, 直到定位到一个视图模板, 或者所有的转换方式都被遍历了一遍.
 
-## Taking a look at the default conventions 看看默认的转换
+## Taking a look at the default conventions 默认搭载的转换
 
 A view location convention is defined by a function of the type `Func<string, dynamic, ViewLocationContext, string>`, and the default conventions that are shipped with Nancy are as follows:  
 视图定位转换被定义为一个类型为 `Func<string, dynamic, ViewLocationContext, string>` 的函数, Nancy 默认情况下搭载的的转换如下:  
